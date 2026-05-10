@@ -23,9 +23,11 @@ const crearUsuario = async (datosUsuario) => {
  * @returns {Array} Array de todos los usuarios
  */
 const obtenerTodosLosUsuarios = async () => {
-  // TODO: Implementar la obtención de todos los usuarios
+  // TODO: Implementar la obtención de todos los usuarios LISTO
   // Ayudita: Usa usuarioRepository.find()
-  return [];
+  return await usuarioRepository.find(); //Espera a que tenga los usuarios de la base de datos y los retorna
+  return []; //El corchete hace que devuelva todos los usuarios del array 
+
 };
 
 /**
@@ -34,9 +36,11 @@ const obtenerTodosLosUsuarios = async () => {
  * @returns {Object|null} El usuario encontrado o null
  */
 const obtenerUsuarioPorId = async (id) => {
-  // TODO: Implementar la obtención de un usuario por ID
+  // TODO: Implementar la obtención de un usuario por ID LISTO
   // Ayudita: Usa usuarioRepository.findOneBy({ id })
-  return null;
+  return await usuarioRepository.findOneBy({
+    id: parseInt(id) // Convertimos el id a un número entero
+  }); //Los parentesis son porque esta llamando una funcion
 };
 
 /**
@@ -46,10 +50,12 @@ const obtenerUsuarioPorId = async (id) => {
  * @returns {Object|null} El usuario actualizado o null si no existe
  */
 const actualizarUsuario = async (id, datosActualizados) => {
-  // TODO: Implementar la actualización de un usuario
+  // TODO: Implementar la actualización de un usuario LISTO
   // Ayudita: Primero usa usuarioRepository.update(id, datosActualizados)
   // Y luego retorna el usuario actualizado usando obtenerUsuarioPorId(id)
-  return null;
+  await usuarioRepository.update(parseInt(id), datosActualizados);//Actualiza al usuario con el id y los datos actualizados
+  return await usuarioRepository.findOneBy({ id });// Retorna el usuario actualizado usando el id 
+  return null; // Si no existe nada retorna null // aunque este return no se va a ejecutar porque el return anterior ya devuelve los usuarios 
 };
 
 /**
@@ -58,8 +64,12 @@ const actualizarUsuario = async (id, datosActualizados) => {
  * @returns {boolean} true si se eliminó, false si no existe
  */
 const eliminarUsuario = async (id) => {
-  // TODO: Implementar la eliminación de un usuario
+  // TODO: Implementar la eliminación de un usuario LISTO
   // Ayudita: Usa usuarioRepository.delete(id) y verifica result.affected
+  const result = await usuarioRepository.delete(paseInt(id)); // Elimina al usuario con el id y el resultado lo guardamos en result 
+  if (result.affected > 0) { //verificacion si se elimino el usuario si es mayor a 0 se elimino y devolvemos con true en el caso que no se devuelve un false
+    return true;
+  }
   return false;
 };
 

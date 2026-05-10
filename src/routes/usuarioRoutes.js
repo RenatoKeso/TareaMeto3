@@ -11,19 +11,19 @@ const usuarioController = require('../controllers/usuarioController');
 router.post('/', usuarioController.crearUsuario);
 
 // GET /usuarios - Obtener todos los usuarios
-// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador
-// router.get('/', usuarioController.obtenerTodosLosUsuarios);
+// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador LISTO
+router.get('/', usuarioController.obtenerTodosLosUsuarios);
 
 // GET /usuarios/:id - Obtener un usuario específico
-// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador
-// router.get('/:id', usuarioController.obtenerUsuarioPorId);
+// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador LISTO
+router.get('/:id', usuarioController.obtenerUsuarioPorId);
 
 // PATCH /usuarios/:id - Actualizar un usuario
-// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador
-// router.patch('/:id', usuarioController.actualizarUsuario);
+// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador LISTO
+router.patch('/:id', usuarioController.actualizarUsuario);
 
 // DELETE /usuarios/:id - Eliminar un usuario
-// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador
-// router.delete('/:id', usuarioController.eliminarUsuario);
+// TODO: Descomenta la siguiente línea cuando implementes la función en el controlador LISTO
+router.delete('/:id', usuarioController.eliminarUsuario);
 
 module.exports = router;
