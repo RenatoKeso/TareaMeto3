@@ -66,7 +66,7 @@ const actualizarUsuario = async (id, datosActualizados) => {
 const eliminarUsuario = async (id) => {
   // TODO: Implementar la eliminación de un usuario LISTO
   // Ayudita: Usa usuarioRepository.delete(id) y verifica result.affected
-  const result = await usuarioRepository.delete(paseInt(id)); // Elimina al usuario con el id y el resultado lo guardamos en result 
+  const result = await usuarioRepository.delete(parseInt(id)); // Elimina al usuario con el id y el resultado lo guardamos en result 
   if (result.affected > 0) { //verificacion si se elimino el usuario si es mayor a 0 se elimino y devolvemos con true en el caso que no se devuelve un false
     return true;
   }
