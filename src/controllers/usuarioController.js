@@ -69,11 +69,10 @@ const obtenerUsuarioPorId = async (req, res) => {
     // TODO: Paso 2 - Si no existe (null), retornar sendError con 404 LISTO
     // TODO: Paso 3 - Si existe, retornar con sendSuccess() LISTO
     const usuario = await usuarioService.obtenerUsuarioPorId(id); // Llamamos al servicio para obtener el usuario por id
-    if (usuario) { // Si el usuario no existe retornamos un error con sendError y un mensaje y el error 404 que es el error de no encontrado
+    if (!usuario) { // Si el usuario no existe retornamos un error con sendError y un mensaje y el error 404 que es el error de no encontrado
       return sendError(res, 'Usuario no encontrado', 404);
     }
-    if (usuario){
-      return sendSuccess(res, usuario, 'Usuario obtenido exitosamente');//Si el usuario exite retornamos el usuario con sendSuccess 
+    return sendSucces(res,usuario,'Usuario obtenido exitosamente');
     }
   } catch (error) {
     return sendError(res, 'Error al obtener usuario', 500);
